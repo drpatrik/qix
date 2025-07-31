@@ -23,17 +23,17 @@ if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
   target_link_libraries(qix -lm)
 endif()
 if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
-  set_property(TARGET qix PROPERTY CXX_STANDARD 17)
+  set_property(TARGET qix PROPERTY CXX_STANDARD 20)
 endif()
 
 # Build the test
 include_directories(${CATCH_INCLUDE_DIR} ${COMMON_INCLUDES})
 
-file(GLOB_RECURSE SourceFiles src/game/* src/utility/*.cpp src/network/*.cpp test/*.cpp)
+file(GLOB_RECURSE SourceFiles src/game/* src/utility/*.cpp src/test/*.cpp)
 
 add_executable(qix_test ${SourceFiles})
-add_dependencies(qix_test catch)
 
+target_link_libraries(qix_test Catch2::Catch2WithMain)
 target_link_libraries(qix_test ${SDL2_LIBRARY})
 target_link_libraries(qix_test ${SDL2_TTF_LIBRARIES})
 
@@ -48,5 +48,5 @@ if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
   target_link_libraries(qix_test -lm)
 endif()
 if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
-  set_property(TARGET qix_test PROPERTY CXX_STANDARD 17)
+  set_property(TARGET qix_test PROPERTY CXX_STANDARD 20)
 endif()
