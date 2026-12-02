@@ -6,8 +6,8 @@
 #include <cstdlib>
 #include <ctime>
 
-const int SCREEN_WIDTH = 800;
-const int SCREEN_HEIGHT = 800;
+const int SCREEN_WIDTH = 900;
+const int SCREEN_HEIGHT = 900;
 const int PLAYER_SPEED = 3;
 
 struct Point {
